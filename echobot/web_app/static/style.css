@@ -1,0 +1,277 @@
+/* =========================================
+   BASE STYLES & BACKGROUND
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Rajdhani", sans-serif;
+    /* Deeper gradient for better glass contrast */
+    background: radial-gradient(circle at center, #2d1b4e 0%, #0f0c29 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Animated background particles */
+.particles {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); opacity: 0.3; }
+    50% { transform: translateY(-20px); opacity: 0.8; }
+}
+
+/* =========================================
+   MAIN CONTAINER (Glassmorphism)
+   ========================================= */
+.container {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 35px 45px;
+    max-width: 750px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    background: linear-gradient(45deg, #00f2ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+}
+
+.subtitle { color: rgba(255, 255, 255, 0.6); margin-bottom: 25px; }
+
+/* =========================================
+   ROOM GRID (Restored Layout)
+   ========================================= */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.room-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.room-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.room-card.selected {
+    background: rgba(0, 242, 255, 0.1);
+    border-color: #00f2ff;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+/* =========================================
+   SEND BUTTON (Modernized)
+   ========================================= */
+.send-button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: rgba(0, 242, 255, 0.1);
+    border: 1px solid #00f2ff;
+    border-radius: 12px;
+    color: #00f2ff;
+    font-family: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.send-button:hover {
+    background: #00f2ff;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+}
+
+/* =========================================
+   ACTION PANEL & GRID (Restored Layout)
+   ========================================= */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.action-button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-button:hover { background: rgba(255, 255, 255, 0.15); }
+
+.btn-dock {
+    grid-column: span 2;
+    background: rgba(79, 70, 229, 0.2);
+    border-color: #4f46e5;
+    margin-top: 5px;
+}
+
+.btn-fire {
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* =========================================
+   BATTERY & TERMINAL (The Glow-up)
+   ========================================= */
+/* Container for the battery info */
+.battery-card {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.battery-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: white;
+}
+
+/* The "Track" of the battery bar */
+.battery-bar-container {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* The actual moving bar */
+.battery-fill {
+    height: 100%;
+    width: 0%; /* Dynamic */
+    transition: width 0.5s ease, background-color 0.5s ease, box-shadow 0.5s ease;
+    border-radius: 6px;
+}
+
+.battery-status {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#robot-console {
+    margin-top: 25px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    height: 150px;
+    overflow-y: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    color: #00f2ff;
+    text-align: left;
+}
+
+/* Custom Styled Scrollbar */
+#robot-console::-webkit-scrollbar { width: 6px; }
+#robot-console::-webkit-scrollbar-track { background: transparent; }
+#robot-console::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* Input Styling */
+#patient-msg {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+    color: #00f2ff;
+    font-family: inherit;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+/* Fall Box Restored */
+.fall-box { margin-bottom: 20px; padding: 15px; border-radius: 10px; font-weight: 700; }
+.fall-box.red { background: rgba(239, 68, 68, 0.2); border: 2px solid #ef4444; color: #ff4d4d; }
+.fall-box.hidden { display: none; }
+
+.alert-box {
+    margin-top: 18px;
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.10);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.alert-red {
+    border-color: rgba(239, 68, 68, 0.9);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Status Colors */
+.status-success { color: #10b981; }
+.status-failure { color: #ef4444; }
+.status-loading { color: #f59e0b; }

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Robot Control Center</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../static/style.css" />
+    </head>
+    <body>
+        <div class="particles"></div>
+
+        <div class="container">
+            <div class="robot-icon">🤖</div>
+            <h1>Robot Control Center</h1>
+            <p class="subtitle">
+                Navigate your robot to any room with precision
+            </p>
+            
+            <div class="control-group">
+                <div class="room-grid">
+                    <div class="room-card selected" data-room="101">
+                        <div class="room-icon">🛏️</div>
+                        <div class="room-number">Room 101</div>
+                    </div>
+                    <div class="room-card" data-room="102">
+                        <div class="room-icon">🛏️</div>
+                        <div class="room-number">Room 102</div>
+                    </div>
+                    <div class="room-card" data-room="103">
+                        <div class="room-icon">🛏️</div>
+                        <div class="room-number">Room 103</div>
+                    </div>
+                </div>
+
+                <button class="send-button" onclick="sendRoomCommand()">
+                    🚀 Send Robot
+                </button>
+            </div>
+
+            <div class="status-container">
+                <div id="status" class="status-idle">Ready to receive commands...</div>
+            </div>
+
+            <div id="fallBox" class="fall-box hidden"></div>
+
+            <div class="action-panel">
+                <h3>Care Actions</h3>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="patient-msg" placeholder="Type message to elder...">
+                </div>
+
+                <div class="action-grid">
+                    <button class="action-button" onclick="triggerAction('talk_patient')">🗣️ Talk to Patient</button>
+                    <button class="action-button" onclick="triggerAction('check_temp')">🌡️ Check Temp</button>
+                    
+                    <div class="battery-card">
+                        <div class="battery-header">
+                            <span class="battery-label">🔋 System Power</span>
+                            <span id="battery-text" class="battery-text">--%</span>
+                        </div>
+                        <div class="battery-bar-container">
+                            <div id="battery-fill" class="battery-fill"></div>
+                        </div>
+                        <div id="battery-status" class="battery-status">Initializing...</div>
+                    </div>
+
+                    <button class="action-button btn-fire" onclick="triggerAction('fire_mishap')">🔥 Fire Mishap</button>
+                    
+                    <button class="action-button btn-dock" onclick="sendDockCommand()">🔌 Go to Dock</button>
+                </div>
+            </div>
+
+            <div id="robot-console">
+                > System Initialized... Ready for ECHO commands.
+            </div>
+        </div>
+
+        <script src="../static/script.js"></script>
+    </body>
+</html>
